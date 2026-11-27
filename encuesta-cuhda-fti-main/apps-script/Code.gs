@@ -1,3 +1,0 @@
-const TAB="Respuestas";
-function doPost(e){const d=JSON.parse(e.postData.contents);const ss=SpreadsheetApp.getActiveSpreadsheet();let s=ss.getSheetByName(TAB);if(!s)s=ss.insertSheet(TAB);if(!s.getLastRow())s.appendRow(["Enviado","Nombre","Código","Materia","Grupo","Fecha parcial","Inicio","Entrega","Respuestas"]);s.appendRow([new Date(),d.student||"",d.code||"",d.subject||"",d.group||"",d.date||"",d.startedAt||"",d.submittedAt||"",JSON.stringify(d.answers||[])]);return ContentService.createTextOutput("OK");}
-function doGet(){return ContentService.createTextOutput("Parcial FEE endpoint activo");}
